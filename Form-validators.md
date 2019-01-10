@@ -1,7 +1,7 @@
 ### Field to validate in php<br>
 $props['myField'] = ['label' => 'myLabel'];<br>
 ### Field to validate in js<br>
-<CredentialsForm data={this.Build(document.getElementById('myForm').getAttribute('props'))} />
+<MyForm data={this.Build(document.getElementById('myForm').getAttribute('props'))} />
 ### Equal in php<br>
 $props['myField']['equal'] = 'My Field is not equal!';<br>
 ### Equal in javascript<br>
