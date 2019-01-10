@@ -1,4 +1,4 @@
-import {Form} from '../../forms/Form.jsx'<br>
+import {Form} from './react-sandbox/Form.jsx'<br>
 import React from 'react'<br>
 <br>
 export default class MyForm extends Form {<br>
