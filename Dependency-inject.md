@@ -5,7 +5,7 @@ abstract class BasePresenter {<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this->addComponent($this->myFormFactory->create(), 'myForm');<br>
 &nbsp;&nbsp;&nbsp;&nbsp;}<br>
 &nbsp;&nbsp;&nbsp;&nbsp;protected function inject(string $component): IPresenter {<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this->props[$component] = $this[$component]->props();
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this->props[$component] = $this[$component]->props();<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this->props[$component]['_state'] = $this[$component]->link('state!');<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return $this;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;}<br>
