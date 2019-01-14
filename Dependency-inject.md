@@ -9,6 +9,7 @@ abstract class BasePresenter {<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this->props[$component]['_state'] = $this[$component]->link('state!');<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return $this;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+}<br>
 ### Create component in react<br>
 import {Control} from 'react-sandbox/components/Control.jsx'<br>
 export default class MyForm extends Control {<br>
