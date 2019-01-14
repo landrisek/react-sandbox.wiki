@@ -1,6 +1,6 @@
 ### Form
-import {Form} from '../vendor/react-sandbox/forms/Form.jsx'<br>
-export default class MyForm extends Form {<br>
+import {Control} from 'react-sandbox/components/Control.jsx'<br>
+export default class MyForm extends Control {<br>
 &nbsp;&nbsp;&nbsp;&nbsp;constructor(props) {<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;super(props)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;}<br>
