@@ -11,7 +11,6 @@ final class MyPresenter {<br>
 &nbsp;&nbsp;&nbsp;&nbsp;protected function renderDefault(): void {<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this->props('myComponent');<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this->template->props = json_encode($this->props);<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return $this;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;}<br>
 }<br>
 ### Create component in react<br>
