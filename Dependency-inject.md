@@ -1,12 +1,16 @@
 ### Inject component in controller [nette 3.0](https://github.com/nette/nette)<br>
-abstract class BasePresenter {<br>
-&nbsp;&nbsp;&nbsp;&nbsp;protected function startup(): void {<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;parent::startup();<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this->addComponent($this->myFormFactory->create(), 'myForm');<br>
+final class MyPresenter {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;public function injectMyComponent(): void {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this->addComponent($this->myComponent->create(), 'myComponent');<br>
 &nbsp;&nbsp;&nbsp;&nbsp;}<br>
-&nbsp;&nbsp;&nbsp;&nbsp;protected function inject(string $component): IPresenter {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;protected function props(string $component): IPresenter {<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this->props[$component] = $this[$component]->props();<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this->props[$component]['_state'] = $this[$component]->link('state!');<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return $this;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;protected function renderDefault(): void {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this->props('myComponent');<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this->template->props = json_encode($this->props);<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return $this;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;}<br>
 }<br>
