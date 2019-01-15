@@ -10,5 +10,6 @@ export default class MyComponent extends Control {<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return state<br>
 &nbsp;&nbsp;&nbsp;&nbsp;}<br>
 &nbsp;&nbsp;&nbsp;&nbsp;onFetch() {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.log('state of component has been set');<br>
 &nbsp;&nbsp;&nbsp;&nbsp;}<br>
 }<br>
