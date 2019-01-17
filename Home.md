@@ -1,1 +1,2 @@
-Welcome to the react-sandbox wiki!
+###Philosohophy:
+You can use any language (PHP, golang, java) to prepare array  in props which are persistent and immutable. Than your component should be able to provide link which will be called on background and treat state of react component which is mutable. Your Controller render one or more of your Component extending class Control[link]. Your Component should not contain more component and should call or overload any of Control[link] methods. 
