@@ -1,13 +1,13 @@
 ### Upload in php IControl[link]<br>
-public function props(): array {
+public function props(): array {<br>
 &nbsp;&nbsp;&nbsp;&nbsp;$props['myUpload'] = ['label' => $this->translatorRepository->translate('myUpload'), &nbsp;&nbsp;&nbsp;&nbsp;'linḱ' => $this->link('upload')];<br>
 return $props;<br>
 }<br>
-public function handleUpdate(): void {
+public function handleUpdate(): void {<br>
 &nbsp;&nbsp;&nbsp;&nbsp;file_put_contents($this->tempDir . '/temporary', base64_decode(preg_replace('#^data:image/\w+;base64,#i', '', file_get_contents('php://input'))));<br>
-&nbsp;&nbsp;&nbsp;&nbsp;}
-public function handleState(): void {
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+public function handleState(): void {<br>
 &nbsp;&nbsp;&nbsp;&nbsp;if(!empty($state = json_decode(file_get_contents('php://input'), true))) {<br>
-&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
 ### Minimum in javascript<br>
-{this.Upload(this.props.data.photo, this.state.photo)}<br/><br>
+{this.Upload(this.props.data.photo, this.state.photo)}<br>
