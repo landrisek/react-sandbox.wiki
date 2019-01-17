@@ -1,11 +1,13 @@
 ### Upload in php IControl[link]<br>
 public function props(): array {<br>
-&nbsp;&nbsp;&nbsp;&nbsp;$props['myUpload'] = ['label' => $this->translatorRepository->translate('myUpload'), 'linḱ' => $this->link('upload')];<br>
+&nbsp;&nbsp;&nbsp;&nbsp;$props['myUpload'] = ['label' => $this->translatorRepository->translate('myUpload'),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;'linḱ' => $this->link('upload')];<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return $props;<br>
 }<br>
 <br>
 public function handleUpdate(): void {<br>
-&nbsp;&nbsp;&nbsp;&nbsp;file_put_contents($this->tempDir . '/temporary', base64_decode(preg_replace('#^data:image/\w+;base64,#i', '', file_get_contents('php://input'))));<br>
+&nbsp;&nbsp;&nbsp;&nbsp;file_put_contents($this->tempDir . '/temporary'<br>
+&nbsp;&nbsp;&nbsp;&nbsp;base64_decode(preg_replace('#^data:image/\w+;base64,#i', '', file_get_contents('php://input'))));<br>
 }<br>
 <br>
 public function handleState(): void {<br>
