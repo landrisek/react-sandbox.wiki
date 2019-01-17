@@ -5,9 +5,11 @@ public function props(): array {<br>
 }<br>
 public function handleUpdate(): void {<br>
 &nbsp;&nbsp;&nbsp;&nbsp;file_put_contents($this->tempDir . '/temporary', base64_decode(preg_replace('#^data:image/\w+;base64,#i', '', file_get_contents('php://input'))));<br>
-&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+}<br>
 public function handleState(): void {<br>
 &nbsp;&nbsp;&nbsp;&nbsp;if(!empty($state = json_decode(file_get_contents('php://input'), true))) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$image = new Imagick($this->tempDir . '/temporary');
 &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+}<br>
 ### Minimum in javascript<br>
 {this.Upload(this.props.data.photo, this.state.photo)}<br>
