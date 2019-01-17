@@ -14,13 +14,11 @@ public function handleState(): void {<br>
 &nbsp;&nbsp;&nbsp;&nbsp;}<br>
 }<br>
 ### Javascript<br>
-                  {this.Autocomplete(this.props.data.city, this.state.city)}
+{this.Autocomplete(this.props.data.myAutocomplete, this.state.myAutocomplete)}<br>
+{this.Checkbox(this.props.data.myCheckbox, this.state.myCheckbox)}<br>
 {this.Message(this.props.data.message, this.state.message)}<br>
-{this.Required(this.props.data.name.required, this.state.name)}
-{this.Text(this.props.data.nick, this.state.nick)}
-                  {this.Warning(this.state.warning)}
-                  {this.Text(this.props.data.phone, this.state.phone)}
-                  {this.Phone(this.props.data.phone.isPhone, this.state.phone)}
-                  {this.Autocomplete(this.props.data.city, this.state.city)}
-                  {this.Checkbox(this.props.data.chalet, this.state.chalet)}
+{this.Phone(this.props.data.phone.isPhone, this.state.phone)}<br>
+{this.Required(this.props.data.myText.required, this.state.myText)}<br>
+{this.Text(this.props.data.myText, this.state.myText)}<br>
+{this.Warning(this.state.warning)}<br>
 
