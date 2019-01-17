@@ -22,6 +22,5 @@ public function handleState(): void {<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this->presenter->sendResponse(new \Nette\Application\Responses\JsonResponse([]));<br>
 &nbsp;&nbsp;&nbsp;&nbsp;}<br>
 }<br>
-<br>
 ### Upload in javascript<br>
 {this.Upload(this.props.data.photo, this.state.photo)}<br>
