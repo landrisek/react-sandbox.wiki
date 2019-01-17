@@ -13,9 +13,9 @@ public function handleUpdate(): void {<br>
 public function handleState(): void {<br>
 &nbsp;&nbsp;&nbsp;&nbsp;if(!empty($state = json_decode(file_get_contents('php://input'), true))) {<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$image = new Imagick($this->tempDir . '/temporary');<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$image->setImageFormat('jpg');
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;header('Content-Type: image/jpg');
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$image->resizeImage($width, $height);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$image->setImageFormat('jpg');<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;header('Content-Type: image/jpg');<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$image->resizeImage($width, $height);<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;file_put_contents($path, $image->getImageBlob());
 &nbsp;&nbsp;&nbsp;&nbsp;}<br>
 }<br>
