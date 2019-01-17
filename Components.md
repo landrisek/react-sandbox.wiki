@@ -6,24 +6,21 @@ public function props(): array {<br>
 <br>
 public function handleState(): void {<br>
 &nbsp;&nbsp;&nbsp;&nbsp;if(empty($state = json_decode(file_get_contents('php://input'), true))) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$state['myInput'] = 'default text of my input';<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...initialization logic...<br>
 &nbsp;&nbsp;&nbsp;&nbsp;} else { <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...submit logic...<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$state['message'] = $this->translatorRepository->translate('Data succesfully stored');<br>
 &nbsp;&nbsp;&nbsp;&nbsp;}<br>
 }<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;file_get_contents('php://input'))));<br>
-&nbsp;&nbsp;&nbsp;&nbsp;$this->presenter->sendResponse(new \Nette\Application\Responses\JsonResponse([]));<br>
-}<br>
-<br>
-public function handleState(): void {<br>
-&nbsp;&nbsp;&nbsp;&nbsp;if(!empty($state = json_decode(file_get_contents('php://input'), true))) {<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$image = new \Imagick($this->tempDir . '/temporary');<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$image->setImageFormat('jpg');<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;header('Content-Type: image/jpg');<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$image->resizeImage($width, $height);<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;file_put_contents($path, $image->getImageBlob());<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this->presenter->sendResponse(new \Nette\Application\Responses\JsonResponse([]));<br>
-&nbsp;&nbsp;&nbsp;&nbsp;}<br>
-}<br>
-### Upload in javascript<br>
-{this.Upload(this.props.data.photo, this.state.photo)}<br>
+### Javascript<br>
+                  {this.Autocomplete(this.props.data.city, this.state.city)}
+{this.Message(this.props.data.message, this.state.message)}<br>
+{this.Required(this.props.data.name.required, this.state.name)}
+{this.Text(this.props.data.nick, this.state.nick)}
+                  {this.Warning(this.state.warning)}
+                  {this.Text(this.props.data.phone, this.state.phone)}
+                  {this.Phone(this.props.data.phone.isPhone, this.state.phone)}
+                  {this.Autocomplete(this.props.data.city, this.state.city)}
+                  {this.Checkbox(this.props.data.chalet, this.state.chalet)}
+
