@@ -5,7 +5,7 @@ public function props(): array {<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return $props;<br>
 }<br>
 <br>
-public function handleUpdate(): void {<br>
+public function handleUpload(): void {<br>
 &nbsp;&nbsp;&nbsp;&nbsp;file_put_contents($this->tempDir . '/temporary'<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;base64_decode(preg_replace('#^data:image/\w+;base64,#i', '',<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;file_get_contents('php://input'))));<br>
@@ -19,6 +19,7 @@ public function handleState(): void {<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;header('Content-Type: image/jpg');<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$image->resizeImage($width, $height);<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;file_put_contents($path, $image->getImageBlob());<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unlink($this->tempDir . '/temporary');<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this->presenter->sendResponse(new \Nette\Application\Responses\JsonResponse([]));<br>
 &nbsp;&nbsp;&nbsp;&nbsp;}<br>
 }<br>
