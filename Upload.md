@@ -3,13 +3,16 @@ public function props(): array {<br>
 &nbsp;&nbsp;&nbsp;&nbsp;$props['myUpload'] = ['label' => $this->translatorRepository->translate('myUpload'), 'linḱ' => $this->link('upload')];<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return $props;<br>
 }<br>
+<br>
 public function handleUpdate(): void {<br>
 &nbsp;&nbsp;&nbsp;&nbsp;file_put_contents($this->tempDir . '/temporary', base64_decode(preg_replace('#^data:image/\w+;base64,#i', '', file_get_contents('php://input'))));<br>
 }<br>
+<br>
 public function handleState(): void {<br>
 &nbsp;&nbsp;&nbsp;&nbsp;if(!empty($state = json_decode(file_get_contents('php://input'), true))) {<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$image = new Imagick($this->tempDir . '/temporary');<br>
 &nbsp;&nbsp;&nbsp;&nbsp;}<br>
 }<br>
+<br>
 ### Upload in javascript<br>
 {this.Upload(this.props.data.photo, this.state.photo)}<br>
