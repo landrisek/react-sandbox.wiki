@@ -1,7 +1,7 @@
 ### Inject component in controller [nette 3.0](https://github.com/nette/nette)<br>
 final class MyPresenter {<br>
-&nbsp;&nbsp;&nbsp;&nbsp;public function injectMyComponent(): void {<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this->addComponent($this->myComponent->create(), 'myComponent');<br>
+&nbsp;&nbsp;&nbsp;&nbsp;public function injectMyComponent(IMyComponentFactory $myComponentFactory): void {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this->addComponent($myComponentFactory->create(), 'myComponent');<br>
 &nbsp;&nbsp;&nbsp;&nbsp;}<br>
 &nbsp;&nbsp;&nbsp;&nbsp;protected function props(string $component): IPresenter {<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this->props[$component] = $this[$component]->props();<br>
