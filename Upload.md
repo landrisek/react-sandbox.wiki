@@ -1,4 +1,4 @@
-### Upload in php IControl[link]<br>
+### Upload in php [IBuilderFactory](https://github.com/landrisek/masala/blob/master/interfaces/IBuilderFactory.php)<br>
 public function props(): array {<br>
 &nbsp;&nbsp;&nbsp;&nbsp;$props['myUpload'] = ['label' => $this->translatorRepository->translate('myUpload'),<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'linḱ' => $this->link('upload')];<br>
